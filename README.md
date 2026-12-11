@@ -1,51 +1,76 @@
-# AI-ML-Assignment-1
-# Medical Cost Insurance Prediction
+# Medical Insurance Cost Prediction
+
+A Multiple Linear Regression model that estimates individual medical insurance charges from demographic and health-related factors, and identifies the key drivers of medical costs for insurance underwriting.
 
 ## Objective
-The primary objective of this project is to build a **Multiple Linear Regression** machine learning model to estimate individual medical insurance charges based on personal and health-related factors. By analyzing demographic and health data, the model helps identify key drivers of medical costs for insurance underwriting.
 
-## Dataset Link
-* **Source:** [Kaggle - Medical Cost Personal Datasets](https://www.kaggle.com/datasets/mirichoi0218/insurance)
-* **Target Variable:** `charges` (continuous numerical value representing individual medical costs)
-* **Features:**
-  * **Numerical:** `age`, `bmi`, `children`
-  * **Categorical:** `sex`, `smoker`, `region`
+Build and evaluate a regression model that predicts individual medical charges, and use its coefficients to understand which factors influence costs the most.
 
-## Libraries Used
-* **`pandas`**: Data manipulation and feature extraction
-* **`numpy`**: Numerical arrays and calculations
-* **`scikit-learn`**: Preprocessing (`train_test_split`), model building (`LinearRegression`), and evaluation metrics (`MAE`, `MSE`, `R2 Score`)
-* **`matplotlib`**: Plotting the actual vs. predicted charges scatter plot
-* **`seaborn`**: Statistical data visual styles and enhancement
+## Dataset
+
+- **Source:** [Kaggle: Medical Cost Personal Datasets](https://www.kaggle.com/datasets/mirichoi0218/insurance)
+- **Target variable:** `charges` (continuous; individual medical costs)
+
+| Type | Features |
+|---|---|
+| Numerical | `age`, `bmi`, `children` |
+| Categorical | `sex`, `smoker`, `region` |
 
 ## Methodology
 
-### 1. Data Understanding & Preprocessing
-* Checked for missing or null values across all columns.
-* Converted categorical variables (`sex`, `smoker`, `region`) into numerical features using **One-Hot Encoding** (`pd.get_dummies`) with `drop_first=True` to avoid the dummy variable trap (multicollinearity).
-* Split the dataset into **80% training data** (for model learning) and **20% testing data** (for evaluation).
+### 1. Data Understanding and Preprocessing
+- Checked all columns for missing or null values.
+- Encoded categorical variables (`sex`, `smoker`, `region`) using one-hot encoding (`pd.get_dummies`) with `drop_first=True` to avoid the dummy variable trap (multicollinearity).
+- Split the data into 80% training and 20% test sets using `train_test_split`.
 
 ### 2. Model Development
-* Built a **Multiple Linear Regression** model trained on features: `age`, `bmi`, `children`, and encoded columns for `sex`, `smoker`, `region`.
-* Fitted the model on the training set and generated predictions on the unseen test set.
+- Trained a Multiple Linear Regression model (`LinearRegression`) on `age`, `bmi`, `children`, and the encoded `sex`, `smoker`, and `region` columns.
+- Generated predictions on the unseen test set.
 
 ### 3. Model Evaluation
-* Measured overall predictive accuracy using standard regression metrics:
-  * Mean Absolute Error (**MAE**)
-  * Mean Squared Error (**MSE**)
-  * Coefficient of Determination (**$R^2$ Score**)
-* Visualized performance using an **Actual vs. Predicted Charges** scatter plot.
+- Evaluated with Mean Absolute Error (MAE), Mean Squared Error (MSE), Root Mean Squared Error (RMSE), and the coefficient of determination (R²).
+- Visualized performance with an actual vs. predicted charges scatter plot.
 
 ## Results
 
-* **$R^2$ Score:** ~0.783
-* **Mean Absolute Error (MAE):** ~$4,180
-* **Root Mean Squared Error (RMSE):** ~$5,790
+| Metric | Value |
+|---|---|
+| R² Score | ~0.783 |
+| Mean Absolute Error (MAE) | ~$4,180 |
+| Root Mean Squared Error (RMSE) | ~$5,790 |
 
-### Key Observations
-* The model explains approximately **78.3% of the variance** in medical costs across test samples.
-* Feature coefficients indicate that **smoking status** is the single largest predictor of higher insurance charges, followed by **age** and **BMI**.
-* Scatter plots reveal distinct clusters, indicating non-linear patterns that standard linear regression struggles to capture fully.
+## Key Findings
+
+- The model explains about **78.3%** of the variance in medical charges on the test set.
+- **Smoking status** is the strongest predictor of higher charges, followed by **age** and **BMI**.
+- **Region** and **sex** have minimal impact compared with the core health metrics.
+- The actual vs. predicted scatter plot shows distinct clusters, which points to non-linear patterns that a linear model cannot fully capture.
+
+## Limitations
+
+Linear regression sums the independent effects of each feature, so it cannot recognize interactions between them. For example, higher BMI appears to raise costs sharply almost only for smokers, but the model cannot capture this combined effect unless an interaction feature is created manually.
+
+## Future Work
+
+- Add an interaction feature such as `bmi × smoker`.
+- Try non-linear models such as Random Forest or Gradient Boosting and compare them against this baseline.
+- Use cross-validation for a more reliable performance estimate.
 
 ## Conclusion
-The multiple linear regression model successfully identifies the primary drivers of medical insurance costs the most crucial finding is that a persons smoking status dictates the highest increase in medical charges overwhelming all other variables demographic details like region and gender show minimal impact compared to core health metrics both age and body mass index steadily drive up expected costs as they increase one major limitation of applying linear regression to this problem is its strict assumption of independent linear relationships the model simply adds the independent effects of features together meaning it fails to recognize complex overlapping interactions higher body mass index causes a massive surge in medical costs almost exclusively for people who smoke but a standard linear model cannot naturally detect this combined effect without manually creating new interaction features.
+
+The model identifies the main drivers of medical insurance costs. Smoking status has the largest effect on charges, ahead of age and BMI, both of which steadily increase expected costs. Demographic factors such as region and sex contribute little. The main limitation is the assumption of additive, independent linear effects, which prevents the model from capturing feature interactions.
+
+## Tech Stack
+
+Python, pandas, NumPy, scikit-learn, matplotlib, seaborn
+
+## How to Run
+
+```bash
+git clone <repository-url>
+cd <repository-folder>
+pip install pandas numpy scikit-learn matplotlib seaborn
+jupyter notebook
+```
+
+Download the dataset from the Kaggle link above and place it in the project folder before running the notebook.
